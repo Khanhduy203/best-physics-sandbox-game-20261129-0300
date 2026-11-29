@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collapse Yard — Physics Sandbox</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #22303c; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #eef3f6; }
+  #app { display: flex; flex-direction: column; height: 100vh; }
+  header { display: flex; align-items: center; gap: 14px; padding: 8px 14px; background: #16222c; border-bottom: 2px solid #0e161d; }
+  header h1 { font-size: 20px; letter-spacing: 0.5px; }
+  header h1 span { color: #ffc93c; }
+  header .sub { font-size: 12px; color: #9fb3c0; }
+  header select, header button { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 6px; border: 1px solid #3a4d5c; background: #243441; color: #eef3f6; cursor: pointer; }
+  header button:hover { background: #2f4556; }
+  header button.primary { background: #ffc93c; color: #222; border-color: #ffc93c; font-weight: 700; }
+  header button.primary:hover { background: #ffd95e; }
+  #main { display: flex; flex: 1; min-height: 0; }
+  #toolbar { width: 148px; flex: none; background: #1b2833; padding: 10px 8px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
+  #toolbar h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #9fb3c0; margin: 2px 2px 4px; }
+  .tool { display: flex; justify-content: space-between; align-items: center; text-align: left; padding: 8px 10px; border-radius: 7px; border: 1px solid #33475a; background: #243441; color: #eef3f6; font: inherit; font-size: 14px; cursor: pointer; }
+  .tool:hover { background: #2f4556; }
+  .tool.active { background: #ffc93c; color: #222; border-color: #ffc93c; font-weight: 700; }
+  .tool .key { font-size: 11px; opacity: 0.65; border: 1px solid currentColor; border-radius: 4px; padding: 1px 5px; }
+  #toolbar .mat { margin-top: 10px; }
+  #toolbar .mat label { font-size: 12px; color: #9fb3c0; display: block; margin-bottom: 4px; }
+  #toolbar select { width: 100%; font: inherit; font-size: 13px; padding: 6px; border-radius: 6px; border: 1px solid #3a4d5c; background: #243441; color: #eef3f6; }
+  #toolbar .hint { margin-top: 12px; font-size: 12px; line-height: 1.5; color: #9fb3c0; }
+  #stage { flex: 1; min-width: 0; display: flex; flex-direction: column; background: #0e161d; }
+  #goalbar { padding: 7px 14px; background: #243441; font-size: 14px; border-bottom: 1px solid #16222c; }
+  #goalbar b { color: #ffc93c; }
+  #goalbar .ok { color: #7ee081; font-weight: 700; }
+  #canvaswrap { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 10px; }
+  canvas { max-width: 100%; max-height: 100%; width: auto; height: auto; background: #7ec3ee; border-radius: 6px; box-shadow: 0 4px 24px rgba(0,0,0,0.45); cursor: crosshair; touch-action: none; }
+  #statusbar { display: flex; justify-content: space-between; padding: 6px 14px; background: #16222c; font-size: 12px; color: #9fb3c0; }
+  #debug { display: none; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>COLLAPSE <span>YARD</span></h1>
+    <span class="sub">a physics sandbox — build it, break it, rebuild it better</span>
+    <select id="challenge" title="Pick a challenge"></select>
+    <button id="testBtn" class="primary" title="Drop the test ball (T)">▶ TEST</button>
+    <button id="clearBtn" title="Remove every dynamic part (C)">Clear yard</button>
+    <button id="pauseBtn" title="Pause / resume (P)">⏸ Pause</button>
+    <button id="muteBtn" title="Sound on/off (M)">🔊 Sound</button>
+  </header>
+  <div id="main">
+    <div id="toolbar">
+      <h2>Build tools</h2>
+      <div id="tools"></div>
+      <div class="mat">
+        <label for="material">Material</label>
+        <select id="material"></select>
+      </div>
+      <div class="hint" id="toolHint"></div>
+      <div class="hint">Keys: 1–0 tools · R rotate · Space fire thrusters · T test · C clear · P pause</div>
+    </div>
+    <div id="stage">
+      <div id="goalbar"><b id="goalName">Free Play</b> — <span id="goalText"></span></div>
+      <div id="canvaswrap"><canvas id="game" width="1280" height="720"></canvas></div>
+    </div>
+  </div>
+  <div id="statusbar">
+    <span id="stats">—</span>
+    <span>Parts: <b id="partCount">0</b> · Joints: <b id="jointCount">0</b> · <span id="fps">60</span> fps</span>
+  </div>
+</div>
+<div id="debug"></div>
+<script src="src/engine.js"></script>
+<script src="src/materials.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/parts.js"></script>
+<script src="src/tools.js"></script>
+<script src="src/levels.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
